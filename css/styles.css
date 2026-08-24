@@ -1,0 +1,205 @@
+:root{
+  --papel:#FBF8F2;
+  --areia:#E6D9C6;
+  --areia-clara:#F1E8DA;
+  --tinta:#2F2A22;
+  --tinta-suave:#5D5447;
+  --sol:#E3BE55;
+  --sol-fraco:#F4E5B4;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;overflow-x:hidden}
+img{display:block;max-width:100%}
+
+body{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(14px,2.4vh,22px);
+  padding:clamp(28px,5vh,56px) 24px calc(clamp(28px,5vh,56px) + env(safe-area-inset-bottom));
+  position:relative;
+  overflow-x:hidden;
+  text-align:center;
+  background:var(--areia-clara);
+  color:var(--tinta);
+  font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+main{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(14px,2.4vh,22px);
+}
+
+/* arco bege, ancorado no meio da foto */
+main > *{position:relative;z-index:1}
+.arco{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:215vw;
+  aspect-ratio:1/1;
+  transform:translateX(-50%);
+  background:var(--areia);
+  border-radius:50%;
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* foto com anel que respira */
+.moldura{
+  position:relative;
+  width:clamp(112px,17vh,156px);
+  height:clamp(112px,17vh,156px);
+  display:grid;
+  place-items:center;
+}
+.moldura::before{
+  content:"";
+  position:absolute;
+  inset:-13px;
+  border-radius:50%;
+  border:1px solid rgba(47,42,34,.2);
+  animation:respirar 13s ease-in-out infinite;
+}
+
+
+@keyframes respirar{
+  0%,100%{transform:scale(.97);opacity:.75}
+  30%,55%{transform:scale(1.05);opacity:.32}
+}
+
+.retrato{
+  width:100%;height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid var(--papel);
+  box-shadow:0 10px 28px rgba(47,42,34,.12);
+}
+
+.selo{
+  font-size:.68rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--tinta-suave);
+  margin-bottom:-6px;
+}
+
+.nome{
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(2rem,8vw,2.7rem);
+  line-height:1.02;
+  letter-spacing:-.01em;
+}
+
+.frase{
+  font-family:"Instrument Serif",Georgia,serif;
+  font-style:italic;
+  font-size:clamp(1.22rem,5.2vw,1.5rem);
+  line-height:1.46;
+  max-width:26ch;
+}
+.circulado{position:relative;display:inline-block;margin:0 7px;white-space:nowrap}
+.circulado svg{
+  position:absolute;
+  left:-9px;right:-9px;top:-7px;bottom:-6px;
+  width:calc(100% + 18px);height:calc(100% + 13px);
+  overflow:visible;
+  transform:rotate(-1.2deg);
+  pointer-events:none;
+}
+.circulado ellipse{
+  fill:none;
+  stroke:var(--sol);
+  stroke-width:1.6;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:330;
+  stroke-dashoffset:330;
+  animation:riscar 1.1s cubic-bezier(.4,0,.2,1) .7s forwards;
+}
+@keyframes riscar{to{stroke-dashoffset:0}}
+
+/* linha de informações */
+.infos{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  list-style:none;
+  max-width:32ch;
+}
+.infos li{
+  border:1px solid rgba(47,42,34,.16);
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:.79rem;
+  color:var(--tinta-suave);
+}
+
+/* botão — vidro líquido */
+.zap{
+  display:inline-flex;
+  align-items:center;
+  gap:13px;
+  background:rgba(255,255,255,.5);
+  backdrop-filter:blur(18px) saturate(180%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.65);
+  color:var(--tinta);
+  text-decoration:none;
+  font-weight:500;
+  font-size:1.02rem;
+  padding:9px 28px 9px 9px;
+  border-radius:999px;
+  box-shadow:
+    0 8px 24px rgba(47,42,34,.14),
+    inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 -1px 2px rgba(47,42,34,.05);
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  margin-top:clamp(2px,1vh,8px);
+}
+.zap:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,.68);
+  box-shadow:
+    0 12px 28px rgba(47,42,34,.18),
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 2px rgba(47,42,34,.05);
+}
+.zap .icone{
+  width:40px;height:40px;flex:none;
+  color:var(--tinta);
+  display:grid;place-items:center;
+}
+.zap svg{width:22px;height:22px}
+
+.insta{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  text-decoration:none;
+  color:var(--tinta-suave);
+  font-size:.85rem;
+}
+.insta:hover{color:var(--tinta)}
+.insta svg{width:16px;height:16px}
+
+:focus-visible{outline:2px solid var(--tinta);outline-offset:4px;border-radius:999px}
+
+@media (min-width:900px){
+  .infos{max-width:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .circulado ellipse{stroke-dashoffset:0}
+}
