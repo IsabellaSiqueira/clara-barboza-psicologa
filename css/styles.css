@@ -107,6 +107,7 @@ main > *{position:relative;z-index:1}
   max-width:min(300px,85vw);
   margin-top:calc(clamp(14px,2.4vh,22px) * -1 + 4px);
 }
+.frase a{color:inherit;text-decoration:none}
 .circulado{position:relative;display:inline-block;margin:0 7px;white-space:nowrap}
 .circulado svg{
   position:absolute;
